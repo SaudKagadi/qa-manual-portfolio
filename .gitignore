@@ -1,0 +1,15 @@
+# Ignore Python cache and local env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Postman local exports with real tokens
+*.postman_environment.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
