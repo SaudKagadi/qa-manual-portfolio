@@ -8,8 +8,9 @@ I put this repo together so anyone reviewing my QA internship applications can s
 
 1. **Swag Labs** (`https://www.saucedemo.com`) — public demo shopping site used for manual web testing (login, product list, cart, checkout).
 2. **Restful Booker** (`https://restful-booker.herokuapp.com`) — public hotel booking API used for Postman and Python `requests` checks.
+3. **Station** ([source](https://github.com/SaudKagadi/1-first-year-project/tree/main/station)) — my own weather app. 31 cases run with a Playwright script on a local build with fixed API replies. 6 failed and are logged as BUG-006 to BUG-011.
 
-Every result and every bug in this repo comes from actually running the tests on these sites. Nothing is copied from a template with made-up pass/fail statuses.
+Every result and every bug in this repo comes from actually running the tests on these apps. Nothing is copied from a template with made-up pass/fail statuses.
 
 ## Repository layout
 
@@ -21,16 +22,19 @@ qa-manual-portfolio/
 │   ├── login-test-cases.md         # 11 login & session security cases (10 Pass, 1 Fail; also .csv)
 │   ├── login-test-cases.csv
 │   ├── checkout-test-cases.md      # 11 cart, inventory & checkout cases (6 Pass, 5 Fail; also .csv)
-│   └── checkout-test-cases.csv
+│   ├── checkout-test-cases.csv
+│   ├── weather-app-test-cases.md   # 31 weather app cases (25 Pass, 6 Fail; also .csv)
+│   └── weather-app-test-cases.csv
 ├── bug-reports/
 │   ├── _TEMPLATE.md                # Standard bug report template
 │   ├── BUG-001..BUG-005            # 5 real Swag Labs web defects (linked to screenshots)
+│   ├── BUG-006..BUG-011            # 6 real defects in my own weather app
 │   └── API-001..API-003            # 3 real Restful Booker API defects
 ├── postman/
 │   ├── restful-booker.postman_collection.json  # Postman v2.1 collection (13 requests with pm.test)
 │   ├── run_checks.py               # Runs the same API checks using Python requests
 │   └── api-run-results.md          # Saved output from live run (23/26 checks passed)
-├── screenshots/                    # 7 real Chromium screenshots linked from test cases and bug reports
+├── screenshots/                    # 12 real Chromium screenshots linked from test cases and bug reports
 └── LICENSE                         # MIT
 ```
 
@@ -38,6 +42,7 @@ qa-manual-portfolio/
 
 - **Manual testing:** Chrome DevTools, written test plans and test cases (Markdown and CSV)
 - **API testing:** Postman (v2.1 collection with collection variables and `pm.test` assertions)
+- **Browser automation:** Playwright on Chromium (weather app)
 - **Scripting:** Python 3 with `requests` (`postman/run_checks.py`) to run the same API checks from the terminal and save the results
 
 To re-run the API checks locally:
